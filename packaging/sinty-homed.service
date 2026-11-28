@@ -1,0 +1,20 @@
+[Unit]
+Description=Sinty home devices service
+Documentation=https://github.com/singularityos-lab/sinty-home
+After=dbus.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=dbus
+Environment=DBUS_SYSTEM_BUS_ADDRESS=unix:path=/run/dbus/system_bus_socket
+BusName=dev.sinty.Home1
+ExecStart=/usr/libexec/sinty-homed
+StateDirectory=sinty-home
+StateDirectoryMode=0700
+RuntimeDirectory=sinty-home
+RuntimeDirectoryMode=0755
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target

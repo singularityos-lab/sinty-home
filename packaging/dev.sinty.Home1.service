@@ -1,0 +1,5 @@
+[D-BUS Service]
+Name=dev.sinty.Home1
+Exec=/usr/libexec/sinty-homed
+User=root
+SystemdService=sinty-homed.service
