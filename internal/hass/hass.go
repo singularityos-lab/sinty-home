@@ -330,8 +330,20 @@ func rings(old, next *entity) bool {
 	case "event":
 		return class == "doorbell" && old != nil && old.State != next.State && next.State != "unavailable" && next.State != "unknown"
 	case "binary_sensor", "input_boolean":
-		named := strings.Contains(next.ID, "doorbell") || strings.Contains(next.ID, "citofono")
-		return named && next.State == "on" && (old == nil || old.State != "on")
+		return isBell(next) && next.State == "on" && (old == nil || old.State != "on")
+	}
+	return false
+}
+
+var bellWords = []string{"doorbell", "door bell", "intercom", "citofono", "campanello"}
+
+func isBell(e *entity) bool {
+	name, _ := e.Attrs["friendly_name"].(string)
+	text := strings.ToLower(e.ID + " " + name)
+	for _, w := range bellWords {
+		if strings.Contains(text, w) || strings.Contains(text, strings.ReplaceAll(w, " ", "_")) {
+			return true
+		}
 	}
 	return false
 }
